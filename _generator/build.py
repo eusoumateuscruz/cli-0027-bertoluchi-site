@@ -1107,8 +1107,8 @@ def build_privacidade():
         <h2>Com quem compartilhamos</h2>
         <p>Os formulários são enviados para o e-mail da agência pelo serviço FormSubmit. As conversas pelo WhatsApp passam pela plataforma da Meta. O site fica hospedado em um provedor de nuvem. Esses serviços tratam os dados apenas para prestar o serviço contratado.</p>
 
-        <h2>Cookies</h2>
-        <p>Hoje o site não usa cookies de publicidade nem de medição de audiência. Se isso mudar, esta política será atualizada.</p>
+        <h2 id="cookies">Cookies</h2>
+        <p>Medimos as visitas de forma anônima, com o Google Analytics e o Google Tag Manager, para saber quais páginas e botões são mais usados. Essa medição não identifica você pessoalmente. Você pode recusar a qualquer momento pelo aviso de cookies do site, e o site continua funcionando normalmente sem a medição. Não usamos cookies de publicidade. Se isso mudar, esta política será atualizada.</p>
 
         <h2>Por quanto tempo guardamos</h2>
         <p>Guardamos os dados pelo tempo necessário para atender ao seu pedido e cumprir obrigações legais. Depois disso, eles são apagados.</p>
