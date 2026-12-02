@@ -206,8 +206,7 @@ INFLUENCERS = [
     {"name": "Diego Maia", "handle": "@diegobdamaia", "city": "Joinville, SC",
      "niche": "Humor", "img": "influ-diego-maia"},
     # Nova em 2026-12-02 (foto e perfil enviados pela Beatriz no grupo PARCERIA).
-    # Cidade ainda não informada.
-    {"name": "Paula Rita", "handle": "@paularitasantana",
+    {"name": "Paula Rita", "handle": "@paularitasantana", "city": "Tambaú, SP",
      "niche": "Lifestyle | Moda", "img": "influ-paula-rita"},
 ]
 
