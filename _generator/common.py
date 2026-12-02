@@ -205,6 +205,10 @@ INFLUENCERS = [
     # como aparecem no proprio perfil do Instagram.
     {"name": "Diego Maia", "handle": "@diegobdamaia", "city": "Joinville, SC",
      "niche": "Humor", "img": "influ-diego-maia"},
+    # Nova em 2026-12-02 (foto e perfil enviados pela Beatriz no grupo PARCERIA).
+    # Cidade ainda não informada.
+    {"name": "Paula Rita", "handle": "@paularitasantana",
+     "niche": "Lifestyle | Moda", "img": "influ-paula-rita"},
 ]
 
 # Clientes ativos de social media (lista enviada por Mateus).
