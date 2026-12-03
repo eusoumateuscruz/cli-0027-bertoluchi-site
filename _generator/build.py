@@ -188,8 +188,10 @@ def schema_empresa():
         }],
         "sameAs": [SITE["instagram"], SITE["linkedin"], SITE["behance"]],
     }
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Bertoluchi Agência", "url": SITE["domain"] + "/", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "@id": SITE["domain"] + "/#empresa", "name": SITE["full_name"], "logo": {"@type": "ImageObject", "url": SITE["domain"] + "/assets/img/logo.png"}}}
     return ('<script type="application/ld+json">'
-            + json.dumps(dados, ensure_ascii=False) + "</script>\n")
+            + json.dumps(dados, ensure_ascii=False) + "</script>\n"
+            + '<script type="application/ld+json">' + json.dumps(site, ensure_ascii=False) + "</script>\n")
 
 
 # ---------------------------------------------------------------- HOME
