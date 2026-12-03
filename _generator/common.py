@@ -1,4 +1,5 @@
 import json
+import re
 # -*- coding: utf-8 -*-
 """
 Dados centrais do site Bertoluchi Agência.
@@ -17,8 +18,8 @@ SITE = {
     "phone_tel": "+5547992545015",
     "whatsapp_link": "https://wa.destaqse.com.br/bertoluchi/site?t=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o.",
     "email": "beatriz@bertoluchiagencia.com.br",
-    "address_line1": "R. Victor Müller, 215 - Costa e Silva",
-    "address_line2": "Joinville - SC, 89218-460",
+    "address_line1": "R. Victor Müller, 215, Costa e Silva",
+    "address_line2": "Joinville, SC, 89218-460",
     "hours": "Segunda a sexta, das 9h às 17h",
     "instagram": "https://www.instagram.com/bertoluchiagencia/",
     "linkedin": "https://www.linkedin.com/company/bertoluchi/",
@@ -215,7 +216,7 @@ INFLUENCERS = [
 SOCIAL_MEDIA_CLIENTS = [
     {"name": "Tainá Dias", "handle": "@tainadiasesteticista", "link": "https://www.instagram.com/tainadiasesteticista/"},
     {"name": "Pytave", "handle": "@pytavefitness", "link": "https://www.instagram.com/pytavefitness/"},
-    {"name": "André - A2 Personal", "handle": "@a2_personalfitness", "link": "https://www.instagram.com/a2_personalfitness/"},
+    {"name": "André, A2 Personal", "handle": "@a2_personalfitness", "link": "https://www.instagram.com/a2_personalfitness/"},
     {"name": "Porto Pet", "handle": "@portopetpf", "link": "https://www.instagram.com/portopetpf/"},
     {"name": "Tejada's Café", "handle": "@tejadascafe", "link": "https://www.instagram.com/tejadascafe/"},
     {"name": "Sr. Tejada Coxinhas", "handle": "@srtejadacoxinhas", "link": "https://www.instagram.com/srtejadacoxinhas/"},
@@ -480,8 +481,19 @@ def _ld_pagina(title, description, path, canonical):
             + '</script>'+chr(10)+'n')
 
 
+def _keywords(title, path):
+    """4 a 8 termos reais da pagina: partes do titulo + termos fixos da agencia."""
+    partes = [p.strip() for p in re.split(r"[:|]", title) if p.strip() and "Bertoluchi" not in p and len(p.strip()) <= 50]
+    base = ["agência de marketing digital", "social media", "Bertoluchi Agência", "Joinville"]
+    out = []
+    for k in partes + base:
+        if k.lower() not in [x.lower() for x in out]:
+            out.append(k)
+    return ", ".join(out[:7])
+
+
 def head(title, description, path="/index.html", og_image="/assets/img/hero-desktop.jpg",
-         og_type="website", extra_head=""):
+         og_type="website", extra_head="", title_tag=None, keywords=None):
     # A home responde em "/": canonical e og:url apontam para a raiz, não para /index.html.
     canonical = SITE["domain"] + ("/" if path == "/index.html" else path)
     if "application/ld+json" not in extra_head:
@@ -492,11 +504,14 @@ def head(title, description, path="/index.html", og_image="/assets/img/hero-desk
 <meta charset="UTF-8">
 {MEDICAO_HEAD}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>{title}</title>
+<title>{title_tag or title}</title>
 <meta name="description" content="{description}">
+<meta name="keywords" content="{keywords or _keywords(title, path)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Bertoluchi Agência">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:title" content="{title}">
+<meta property="og:title" content="{title_tag or title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE['domain']}{og_image}">

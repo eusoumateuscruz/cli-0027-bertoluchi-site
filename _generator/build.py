@@ -491,7 +491,7 @@ def build_service_detail(s):
 
     html = head(
         f"{s['title']}: Serviços Bertoluchi",
-        s["summary"],
+        s["summary"] if len(s["summary"]) <= 160 else "Consultoria de marketing digital em dois formatos: uma conversa objetiva de 30 minutos ou acompanhamento estratégico contínuo.",
         f"/servicos/{s['slug']}.html",
     )
     html += header("/servicos.html")
@@ -551,7 +551,7 @@ def build_influenciadoras():
 
     html = head(
         "Influenciadores: Bertoluchi Agência",
-        "Conheça os influenciadores assessorados pela Bertoluchi Agência.",
+        "Conheça as influenciadoras e os influenciadores assessorados pela Bertoluchi Agência, com perfis e redes sociais.",
         "/influenciadoras.html",
     )
     html += header("/influenciadoras.html")
@@ -593,7 +593,7 @@ def build_resultados():
 
     html = head(
         "Resultados: Bertoluchi Agência",
-        "Cases e depoimentos de quem já trabalhou com a Bertoluchi Agência.",
+        "Cases e depoimentos de clientes que já trabalharam com a Bertoluchi Agência em social media, marca e influenciadores.",
         "/resultados.html",
     )
     html += header("/resultados.html")
@@ -763,8 +763,15 @@ def build_blog_post(post):
         + '</script>\n'
     )
 
+    TITULOS_CURTOS = {
+        "guia-reels-para-empresas": "Reels para empresas: guia rápido para começar a postar",
+        "branding-para-negocio-local": "Branding local: como pequenas marcas competem com redes",
+        "quando-vale-a-pena-consultoria-marketing-digital": "Consultoria de marketing digital: quando vale contratar",
+        "storytelling-de-marca": "Storytelling de marca: a história da empresa nas redes",
+    }
+    tt = TITULOS_CURTOS.get(post["slug"]) or (post["title"] if len(post["title"]) <= 60 else None)
     html = head(post["title"], post["meta_description"], caminho,
-                og_type="article", extra_head=extra)
+                og_type="article", extra_head=extra, title_tag=tt)
     html += header("/blog.html")
     html += f"""
 <main id="conteudo">
