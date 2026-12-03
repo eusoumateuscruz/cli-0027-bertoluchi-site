@@ -1,0 +1,110 @@
+{
+ "slug": "landing-page-como-funciona-para-empresas",
+ "title": "Landing page: como funciona e quando usar na empresa",
+ "meta_description": "Landing page é uma página com um único objetivo, como gerar contato a partir de um anúncio. Entenda como funciona, o que ela precisa ter e quando vale usar.",
+ "categoria": "social",
+ "date": "2026-12-03",
+ "excerpt": "Uma página, um objetivo. Como a landing page funciona, por que ela faz diferença em anúncios e quando faz mais sentido do que mandar o cliente para o site.",
+ "cta_href": "/servicos/sites.html",
+ "cta_label": "Ver o serviço de criação de sites",
+ "servico_slug": "sites",
+ "keywords": [
+  "landing page como funciona",
+  "landing page o que é e para que serve",
+  "landing page para empresas",
+  "página de destino",
+  "site institucional ou landing page"
+ ],
+ "body": [
+  {
+   "p": [
+    "Landing page é uma página criada para uma única ação: pedir um orçamento, agendar uma conversa, se inscrever em um evento. Ela funciona tirando tudo o que distrai e mantendo só o que ajuda a pessoa a decidir, em geral para receber quem chega de um anúncio, de um post ou de uma campanha específica.",
+    "Em português, o termo costuma aparecer como página de destino, que é justamente o nome usado pelo Google Ads. A diferença para um site completo é o foco: o site apresenta a empresa inteira, a landing page resolve uma conversa só."
+   ]
+  },
+  {
+   "h2": "Landing page: como funciona do clique ao contato",
+   "p": [
+    "Imagine o caminho de quem chega. A pessoa vê um anúncio sobre um serviço, toca nele e cai em uma página que repete a promessa do anúncio, explica o serviço, responde às principais dúvidas e mostra um único botão de contato. Não há menu levando para outras páginas, nem blog, nem dez serviços disputando atenção.",
+    "Essa coerência entre anúncio e página é o centro de tudo. Se o anúncio fala de identidade visual para restaurantes e a página abre com a lista geral de serviços da agência, a pessoa precisa procurar o que veio buscar. Muitas desistem antes de achar."
+   ]
+  },
+  {
+   "h2": "Por que o Google avalia a página de destino",
+   "p": [
+    "Para quem anuncia no Google, a landing page tem peso direto. A Ajuda do Google Ads explica que a experiência na página de destino é uma medida de quanto a página é relevante e útil para quem clica no anúncio, e que páginas bem avaliadas costumam ser bem organizadas e ter texto relacionado ao que a pessoa pesquisou.",
+    "Essa experiência é um dos três componentes do Índice de Qualidade, ao lado da taxa de cliques esperada e da relevância do anúncio. O próprio Google descreve o Índice como uma ferramenta de diagnóstico: componentes classificados como na média ou abaixo da média indicam espaço para melhorar. Na prática, uma página pensada para o anúncio é um dos pontos que a empresa controla para melhorar a campanha."
+   ]
+  },
+  {
+   "h2": "O que uma boa landing page precisa ter",
+   "ul": [
+    "Título que repete a promessa do anúncio ou do post que trouxe a pessoa.",
+    "Explicação clara do serviço: o que é, para quem é e como funciona.",
+    "Provas reais, como trabalhos anteriores autorizados ou depoimentos verdadeiros.",
+    "Respostas às dúvidas que travam a decisão.",
+    "Um único tipo de ação, repetido ao longo da página: o botão de contato ou o formulário.",
+    "Carregamento rápido e leitura confortável no celular.",
+    "Identidade visual da marca, para a pessoa reconhecer quem está falando."
+   ]
+  },
+  {
+   "h2": "Quando usar landing page e quando usar o site",
+   "p": [
+    "A landing page faz sentido quando existe uma campanha ou um objetivo bem definido. O site faz sentido para a presença permanente da marca. As duas coisas convivem, e muitas empresas usam as duas."
+   ],
+   "ul": [
+    "Lançamento de um serviço novo, com anúncios direcionados.",
+    "Campanha sazonal, como datas comemorativas do varejo.",
+    "Evento, workshop ou mentoria com inscrição.",
+    "Anúncio de um serviço específico que no site fica misturado com outros.",
+    "Teste de uma nova oferta antes de colocá-la no site principal."
+   ]
+  },
+  {
+   "h2": "Erros que derrubam uma landing page",
+   "p": [
+    "Um caso hipotético: uma loja de móveis planejados anuncia projetos de cozinha, mas leva o clique para a página inicial do site, onde aparecem salas, quartos, escritórios e a história da empresa. A pessoa interessada em cozinha precisa garimpar. Uma landing page só de cozinhas, com fotos, etapas e um botão claro, resolveria o problema. Outros erros frequentes:"
+   ],
+   "ul": [
+    "Vários botões com ações diferentes competindo entre si.",
+    "Texto que fala da empresa e não do problema do cliente.",
+    "Formulário longo pedindo dados que não são necessários naquele momento.",
+    "Página pesada, que demora a abrir no celular.",
+    "Promessa do anúncio diferente da promessa da página."
+   ]
+  },
+  {
+   "h2": "Como comparar propostas de landing page",
+   "p": [
+    "Ao pedir proposta, pergunte se a agência escreve o texto, se a página é pensada a partir do anúncio que vai levar tráfego para ela, se está prevista a configuração de rastreamento para saber quantos contatos vieram dali e quantas versões ou ajustes estão incluídos.",
+    "Também vale saber se a página fica no mesmo domínio do site da empresa e quem tem acesso a ela depois. Uma landing page solta, sem medição e sem dono claro, perde valor rápido."
+   ]
+  },
+  {
+   "h2": "Como a Bertoluchi trabalha páginas e anúncios",
+   "p": [
+    "A Bertoluchi cria sites e páginas com a identidade da marca, layout pensado para o celular, integração com redes sociais e formulários e estrutura preparada para o Google, com desenvolvimento em parceria com uma equipe especializada. Quando há anúncio envolvido, a agência também faz a gestão de tráfego pago no Google Ads e no Meta Ads, com rastreamento de conversões, o que permite pensar página e campanha juntas.",
+    "Se a sua empresa vai anunciar um serviço e quer entender se precisa de uma landing page ou se o site resolve, o caminho é conversar sobre o objetivo da campanha."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Landing page e site são a mesma coisa?",
+   "a": "Não. O site apresenta a empresa como um todo, com várias páginas e caminhos de navegação. A landing page é uma página única, focada em uma ação, geralmente usada para receber quem vem de um anúncio ou campanha. Uma empresa pode ter as duas ao mesmo tempo."
+  },
+  {
+   "q": "Preciso de landing page para anunciar no Google ou no Instagram?",
+   "a": "Não é obrigatório, mas ajuda. O anúncio precisa levar para uma página relacionada ao que ele promete. Se o site tem uma página específica para aquele serviço, ela pode cumprir o papel. Se não tem, uma landing page costuma ser a forma mais direta de manter a coerência entre anúncio e destino."
+  },
+  {
+   "q": "Landing page pode ter menu e links para outras páginas?",
+   "a": "Pode, mas cada saída é uma chance de a pessoa se perder antes de entrar em contato. Por isso, a maioria das landing pages evita menu completo e mantém um único tipo de ação ao longo da página, com links secundários apenas no rodapé."
+  },
+  {
+   "q": "Uma landing page serve para sempre?",
+   "a": "Ela costuma acompanhar uma campanha ou oferta. Quando o anúncio muda, a página também precisa ser revista para continuar coerente. Landing pages de serviços permanentes podem ficar no ar por muito tempo, desde que as informações sejam atualizadas."
+  }
+ ]
+}
