@@ -707,7 +707,22 @@ def build_blog_post(post):
     canonical = SITE["domain"] + caminho
 
     corpo = ""
+    faq = post.get("faq")
+    if faq:
+        from urllib.parse import quote as _q
+        _msg = "Olá! Li o artigo " + post["title"] + " no site e gostaria de conversar com a Bertoluchi."
+        def _wa(cta):
+            return ('https://wa.destaqse.com.br/bertoluchi/blog?s=' + post["servico_slug"] + '&amp;c=joinville&amp;t=' + _q(_msg, safe=''))
+        def _btn(cta, rotulo, cls="btn btn-primary"):
+            return ('<a class="' + cls + '" href="' + _wa(cta) + '" target="_blank" rel="noopener" data-cta="blog-' + post["slug"] + '-' + cta + '">' + rotulo + '</a>')
+    _meio = max(1, len([b for b in post["body"] if b.get("h2")]) // 2)
+    _n_h2 = 0
     for bloco in post["body"]:
+        if bloco.get("h2"):
+            _n_h2 += 1
+            if faq and _n_h2 == _meio + 1:
+                corpo += ('\n        <aside class="post-cta"><p>Quer conversar sobre o seu caso?</p><div class="post-cta-acoes">'
+                          + _btn("meio", "Falar com a Bertoluchi") + '</div></aside>')
         if bloco.get("h2"):
             corpo += f'\n        <h2>{bloco["h2"]}</h2>'
         for par in bloco.get("p", []):
@@ -715,6 +730,12 @@ def build_blog_post(post):
         if bloco.get("ul"):
             itens = "".join(f"<li>{i}</li>" for i in bloco["ul"])
             corpo += f'\n        <ul class="lista-marcada">{itens}</ul>'
+
+    faq_html = ""
+    if faq:
+        corpo += '\n        <aside class="post-cta"><p>Fale com a equipe da Bertoluchi.</p><div class="post-cta-acoes">' + _btn("fim", "Falar pelo WhatsApp") + '</div></aside>'
+        faq_html = '<h2>Perguntas frequentes</h2>' + "".join('<h3>' + f["q"] + '</h3><p>' + f["a"] + '</p>' for f in faq)
+        corpo += '\n        ' + faq_html
 
     rel = relacionados(post)
     rel_cards = "".join(post_card(r) for r in rel)
@@ -757,8 +778,13 @@ def build_blog_post(post):
              "item": canonical},
         ],
     }
+    faq_ld = ""
+    if faq:
+        faq_ld = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq]},
+                  ensure_ascii=False) + '</script>\n')
     extra = (
-        '<script type="application/ld+json">'
+        faq_ld + '<script type="application/ld+json">'
         + json.dumps(artigo_ld, ensure_ascii=False)
         + '</script>\n<script type="application/ld+json">'
         + json.dumps(breadcrumb_ld, ensure_ascii=False)
@@ -773,7 +799,8 @@ def build_blog_post(post):
     }
     tt = TITULOS_CURTOS.get(post["slug"]) or (post["title"] if len(post["title"]) <= 60 else None)
     html = head(post["title"], post["meta_description"], caminho,
-                og_type="article", extra_head=extra, title_tag=tt)
+                og_type="article", extra_head=extra, title_tag=tt,
+                keywords=(", ".join(post["keywords"]) if post.get("keywords") else None))
     html += header("/blog.html")
     html += f"""
 <main id="conteudo">
@@ -804,7 +831,7 @@ def build_blog_post(post):
         <p>Quer ajuda para colocar isso em prática?</p>
         <div class="post-cta-acoes">
           <a class="btn btn-primary" href="{post['cta']['href']}">{post['cta']['label']}</a>
-          <a class="btn btn-outline" href="{SITE['whatsapp_link']}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          {_btn("cta-final", "Falar no WhatsApp", "btn btn-outline") if faq else '<a class="btn btn-outline" href="' + SITE["whatsapp_link"] + '" target="_blank" rel="noopener">Falar no WhatsApp</a>'}
         </div>
       </aside>
     </div>

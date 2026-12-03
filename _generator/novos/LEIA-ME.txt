@@ -1,0 +1,1 @@
+Artigos novos da rotina diaria (um JSON por artigo). Lidos por blog_posts.py.

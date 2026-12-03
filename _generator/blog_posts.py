@@ -1282,6 +1282,21 @@ BLOG_POSTS = [
 ]
 
 
+import glob as _glob
+import json as _json
+import os as _os
+
+# Artigos novos da rotina diaria: _generator/novos/<slug>.json (mais recentes primeiro).
+_novos = []
+for _f in _glob.glob(_os.path.join(_os.path.dirname(__file__), "novos", "*.json")):
+    _d = _json.load(open(_f, encoding="utf-8"))
+    _d["cta"] = {"label": _d.get("cta_label", "Falar com a Bertoluchi"), "href": _d["cta_href"]}
+    _d["category"] = {"social": SOCIAL, "gestao": GESTAO, "branding": BRANDING, "consultoria": CONSULTORIA, "mentoria": MENTORIA}[_d["categoria"]]
+    _novos.append(_d)
+_novos.sort(key=lambda d: (d["date"], d["slug"]), reverse=True)
+BLOG_POSTS = _novos + BLOG_POSTS
+
+
 def _contar_palavras(post):
     partes = []
     for bloco in post["body"]:
@@ -1289,6 +1304,8 @@ def _contar_palavras(post):
             partes.append(bloco["h2"])
         partes.extend(bloco.get("p", []))
         partes.extend(bloco.get("ul", []))
+    for _f in post.get("faq", []):
+        partes.extend([_f["q"], _f["a"]])
     return len(" ".join(partes).split())
 
 
