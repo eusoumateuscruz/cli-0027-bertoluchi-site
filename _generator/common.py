@@ -1,3 +1,4 @@
+import json
 # -*- coding: utf-8 -*-
 """
 Dados centrais do site Bertoluchi Agência.
@@ -450,10 +451,41 @@ MEDICAO_BODY = '<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="h
 MEDICAO_AVISO = '<script src="/assets/js/aviso-cookies.js" defer data-versao="at-2026-12-01" data-politica="/politica-de-privacidade.html#cookies" data-analise="Google Analytics" data-anuncios="nenhum"></script>\n'
 
 
+def _ld_pagina(title, description, path, canonical):
+    """JSON-LD genérico (WebPage + BreadcrumbList) para páginas sem schema próprio.
+    Descreve só o que já está visível na página: título, descrição e trilha."""
+    nome = title.split(":")[0].strip() if ":" in title else title
+    tipo = "CollectionPage" if path in ("/blog.html", "/servicos.html", "/influenciadoras.html",
+                                        "/clientes-social-media.html", "/resultados.html") else "WebPage"
+    pagina = {
+        "@context": "https://schema.org",
+        "@type": tipo,
+        "@id": canonical + "#pagina",
+        "url": canonical,
+        "name": title,
+        "description": description,
+        "inLanguage": "pt-BR",
+        "isPartOf": {"@type": "WebSite", "name": "Bertoluchi Agência", "url": SITE["domain"] + "/"},
+        "publisher": {"@id": SITE["domain"] + "/#empresa"},
+    }
+    itens = [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE["domain"] + "/"}]
+    if path.startswith("/servicos/"):
+        itens.append({"@type": "ListItem", "position": 2, "name": "Serviços", "item": SITE["domain"] + "/servicos.html"})
+        itens.append({"@type": "ListItem", "position": 3, "name": nome, "item": canonical})
+    elif path != "/index.html":
+        itens.append({"@type": "ListItem", "position": 2, "name": nome, "item": canonical})
+    trilha = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": itens}
+    return ('<script type="application/ld+json">' + json.dumps(pagina, ensure_ascii=False)
+            + '</script>'+chr(10)+'n<script type="application/ld+json">' + json.dumps(trilha, ensure_ascii=False)
+            + '</script>'+chr(10)+'n')
+
+
 def head(title, description, path="/index.html", og_image="/assets/img/hero-desktop.jpg",
          og_type="website", extra_head=""):
     # A home responde em "/": canonical e og:url apontam para a raiz, não para /index.html.
     canonical = SITE["domain"] + ("/" if path == "/index.html" else path)
+    if "application/ld+json" not in extra_head:
+        extra_head += _ld_pagina(title, description, path, canonical)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
